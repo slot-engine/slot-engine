@@ -1,5 +1,11 @@
 # @slot-engine/lgs
 
+## 0.1.3
+
+### Patch Changes
+
+- Bump Hono from 4.x to 5.x. No breaking changes. - Thanks @nordowl
+
 ## 0.1.2
 
 ### Patch Changes

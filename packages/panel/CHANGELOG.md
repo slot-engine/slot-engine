@@ -1,5 +1,13 @@
 # @slot-engine/panel
 
+## 0.3.1
+
+### Patch Changes
+
+- Improve reelset editor - Thanks @nordowl
+
+- Bump Hono from 4.x to 5.x. No breaking changes. - Thanks @nordowl
+
 ## 0.3.0
 
 ### Minor Changes
