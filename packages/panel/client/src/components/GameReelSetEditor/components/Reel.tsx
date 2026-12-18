@@ -2,7 +2,7 @@ import { useRef, useState } from "react"
 import type { BaseUIEvent } from "@base-ui/react/types"
 import { useRseData, type ReelsetEditorReel } from "../context/DataContext"
 import { useRseUi, type ShuffleOptions } from "../context/UiContext"
-import { shuffleReel } from "../lib/shuffle"
+import { resolveSpacing, shuffleReel } from "../lib/shuffle"
 import { SortableSymbol, SymbolDropArea } from "./Symbol"
 import { useSortable } from "@dnd-kit/react/sortable"
 import { CollisionPriority } from "@dnd-kit/abstract"
@@ -10,6 +10,7 @@ import { useVirtualizer } from "@tanstack/react-virtual"
 import {
   IconArrowsShuffle,
   IconCopy,
+  IconAdjustments,
   IconDots,
   IconGripVertical,
   IconMinus,
@@ -41,8 +42,10 @@ export const SortableReel = ({ reelId, index, reel, ...props }: SortableReelProp
   const [reels, setReels] = reelsState
   const [, setReelOrder] = reelOrderState
 
-  const { handleDialog, shuffleOptionsState } = useRseUi()
-  const [{ spaceBetweenSameSymbols, spacing }, setShuffleOptions] = shuffleOptionsState
+  const { openDialog, shuffleOptionsState } = useRseUi()
+  const [shuffleOptions, setShuffleOptions] = shuffleOptionsState
+  const { spaceBetweenSameSymbols, spacing, symbolSpacing } = shuffleOptions
+  const customSpacingCount = Object.keys(symbolSpacing).length
   const [shuffleError, setShuffleError] = useState<string | null>(null)
 
   const handleRef = useRef<HTMLDivElement>(null)
@@ -89,7 +92,7 @@ export const SortableReel = ({ reelId, index, reel, ...props }: SortableReelProp
   }
 
   function handleShuffle(event: BaseUIEvent<React.MouseEvent<HTMLDivElement>>) {
-    const result = shuffleReel(reel, spaceBetweenSameSymbols ? spacing : 0)
+    const result = shuffleReel(reel, resolveSpacing(shuffleOptions))
     if (!result.ok) {
       setShuffleError(result.error)
       event.preventBaseUIHandler()
@@ -126,13 +129,13 @@ export const SortableReel = ({ reelId, index, reel, ...props }: SortableReelProp
               <IconDots size={20} stroke={1.5} aria-hidden />
             </MenuTrigger>
             <MenuContent>
-              <MenuItem onClick={() => handleDialog(reelId, "addSymbols")}>
+              <MenuItem onClick={() => openDialog({ kind: "add", reelIds: [reelId] })}>
                 <IconPlus size={20} stroke={1.5} aria-hidden />
-                Add Symbols
+                Add Symbols…
               </MenuItem>
-              <MenuItem onClick={() => handleDialog(reelId, "removeSymbols")}>
+              <MenuItem onClick={() => openDialog({ kind: "remove", reelIds: [reelId] })}>
                 <IconMinus size={20} stroke={1.5} aria-hidden />
-                Remove Symbols
+                Remove Symbols…
               </MenuItem>
               <MenuSubmenu>
                 <MenuSubmenuTrigger>
@@ -167,10 +170,23 @@ export const SortableReel = ({ reelId, index, reel, ...props }: SortableReelProp
                       disabled={!spaceBetweenSameSymbols}
                     />
                   </div>
+                  {customSpacingCount > 0 && (
+                    <div className="px-2 pb-1 text-xs text-ui-500">
+                      {customSpacingCount === 1
+                        ? "1 symbol uses custom spacing"
+                        : `${customSpacingCount} symbols use custom spacing`}
+                    </div>
+                  )}
                   <MenuSeparator />
                   <MenuItem onClick={handleShuffle}>
                     <IconArrowsShuffle size={20} stroke={1.5} aria-hidden />
                     Shuffle
+                  </MenuItem>
+                  <MenuItem
+                    onClick={() => openDialog({ kind: "shuffle", reelIds: [reelId] })}
+                  >
+                    <IconAdjustments size={20} stroke={1.5} aria-hidden />
+                    Advanced Options…
                   </MenuItem>
                   {shuffleError && (
                     <div className="px-2 py-1 text-xs text-danger-500" role="alert">

@@ -15,6 +15,7 @@ import { mutation, query } from "@/lib/queries"
 import { IconDeviceFloppy, IconLoader2 } from "@tabler/icons-react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
+import { SymbolCountBars } from "@/components/GameReelSetEditor/components/SymbolCountBars"
 import { RseUiProvider } from "@/components/GameReelSetEditor/context/UiContext"
 
 export const Route = createFileRoute("/games/$gameId/reelset-designer/")({
@@ -67,14 +68,8 @@ function RouteComponent() {
 const Sidebar = () => {
   const { gameId } = useGameContext()
 
-  const {
-    reelSets,
-    activeReelsetState,
-    colorsState,
-    reelsState,
-    reelOrderState,
-    options,
-  } = useRseData()
+  const { reelSets, activeReelsetState, colorsState, reelsState, reelOrderState } =
+    useRseData()
   const [activeReelset, setActiveReelset] = activeReelsetState
   const [reels] = reelsState
   const [colors] = colorsState
@@ -133,29 +128,7 @@ const Sidebar = () => {
       <div className="mt-6 pt-6 border-t border-ui-700">
         <h4 className="mb-1">Advanced Information</h4>
         <div className="mb-3 text-ui-500">Symbol Counts</div>
-        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-thin">
-          {reelOrder.map((reelId, position) => {
-            const counts: Record<string, number> = {}
-            options.symbols.forEach((s) => (counts[s] = 0))
-            reels[reelId]?.forEach((s) => {
-              counts[s.symbol] = (counts[s.symbol] || 0) + 1
-            })
-            return (
-              <div key={reelId} className="text-xs min-w-12">
-                <div className="mb-1 text-ui-100 whitespace-nowrap">
-                  Reel {position + 1}:
-                </div>
-                <div>
-                  {Object.entries(counts).map(([symbol, count]) => (
-                    <div key={symbol} className="font-mono">
-                      <span style={{ color: colors[symbol] }}>{symbol}</span>: {count}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
-        </div>
+        <SymbolCountBars />
       </div>
     </div>
   )

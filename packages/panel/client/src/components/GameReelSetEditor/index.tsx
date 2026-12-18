@@ -1,40 +1,50 @@
 import { DragDropProvider } from "@dnd-kit/react"
 import { move } from "@dnd-kit/helpers"
-import { IconPlus } from "@tabler/icons-react"
+import { IconArrowsShuffle, IconMinus, IconPlus } from "@tabler/icons-react"
 import { useRseData, type ReelsetEditorReel } from "./context/DataContext"
 import { Button } from "../Button"
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../Dialog"
-import { NumberInput } from "../NumberInput"
-import { Checkbox } from "../Checkbox"
 import { useRseUi } from "./context/UiContext"
 import { SortableReel } from "./components/Reel"
+import { SymbolCountsDialog } from "./components/SymbolCountsDialog"
+import { ShuffleDialog } from "./components/ShuffleDialog"
 
 export const ReelSetDesigner = () => {
-  const { addReel, previousReels, reelsState, reelOrderState, options } = useRseData()
+  const { addReel, previousReels, reelsState, reelOrderState } = useRseData()
   const [reels, setReels] = reelsState
   const [reelOrder, setReelOrder] = reelOrderState
+  const { openDialog } = useRseUi()
 
-  const {
-    dialogState,
-    symbolCountsState,
-    symbolsToRemoveState,
-    insertPosState,
-    activeReelState,
-    updateSymbolCount,
-    confirmSymbols,
-    confirmRemoveSymbols,
-  } = useRseUi()
-  const [dialog, setDialog] = dialogState
-  const [symbolCounts] = symbolCountsState
-  const [symbolsToRemove, setSymbolsToRemove] = symbolsToRemoveState
-  const [insertPos, setInsertPos] = insertPosState
-  const [activeReel] = activeReelState
-
-  const activeReelSymbols = activeReel !== null ? (reels[activeReel] ?? []) : []
-  const activeReelNumber = activeReel !== null ? reelOrder.indexOf(activeReel) + 1 : 1
+  const hasReels = reelOrder.length > 0
+  const hasSymbols = reelOrder.some((id) => (reels[id]?.length ?? 0) > 0)
 
   return (
-    <>
+    <div className="flex flex-col gap-2 h-[calc(var(--spacing-content-height)-3rem)]">
+      <div className="flex gap-2 shrink-0">
+        <Button
+          variant="secondary"
+          disabled={!hasSymbols}
+          onClick={() => openDialog({ kind: "shuffle", reelIds: reelOrder })}
+        >
+          <IconArrowsShuffle size={20} stroke={1.5} aria-hidden />
+          Shuffle All…
+        </Button>
+        <Button
+          variant="secondary"
+          disabled={!hasReels}
+          onClick={() => openDialog({ kind: "add", reelIds: reelOrder })}
+        >
+          <IconPlus size={20} stroke={1.5} aria-hidden />
+          Add to Reels…
+        </Button>
+        <Button
+          variant="secondary"
+          disabled={!hasSymbols}
+          onClick={() => openDialog({ kind: "remove", reelIds: reelOrder })}
+        >
+          <IconMinus size={20} stroke={1.5} aria-hidden />
+          Remove Symbols…
+        </Button>
+      </div>
       <DragDropProvider
         onDragStart={() => {
           previousReels.current = reels
@@ -78,7 +88,7 @@ export const ReelSetDesigner = () => {
           }
         }}
       >
-        <div className="flex gap-2 overflow-x-auto h-[calc(var(--spacing-content-height)-3rem)]">
+        <div className="flex gap-2 overflow-x-auto min-h-0 flex-1">
           {reelOrder.map((reel, i) => (
             <SortableReel key={reel} reelId={reel} index={i} reel={reels[reel]} />
           ))}
@@ -93,84 +103,10 @@ export const ReelSetDesigner = () => {
         </div>
       </DragDropProvider>
 
-      <Dialog
-        open={dialog === "addSymbols"}
-        onOpenChange={(open) => setDialog(open ? "addSymbols" : null)}
-      >
-        <DialogContent>
-          <DialogTitle>Add Reel Symbols</DialogTitle>
-          <DialogDescription>
-            The selected symbols will be added to reel {activeReelNumber}.
-          </DialogDescription>
-          <div className="mt-4 grid grid-cols-2 gap-x-8">
-            {options.symbols.map((sym) => (
-              <div className="flex gap-3 items-center mb-2" key={sym}>
-                <div className="w-12 shrink-0 text-base font-medium" translate="no">
-                  {sym}
-                </div>
-                <NumberInput
-                  defaultValue={0}
-                  value={symbolCounts[sym]}
-                  onValueChange={(v) => updateSymbolCount(sym, v || 0)}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 pt-4 flex gap-2 border-t border-ui-700">
-            <Button onClick={() => confirmSymbols("prepend")}>Add Before</Button>
-            <NumberInput
-              placeholder="Symbol Index"
-              value={insertPos}
-              onValueChange={(v) => setInsertPos(v)}
-              className="max-w-64"
-            />
-            <Button onClick={() => confirmSymbols("append")}>Add After</Button>
-          </div>
-          <p className="text-xs mt-2 text-ui-500">
-            If no symbol index is given, the symbols will be placed at the start or end of
-            the reel.
-          </p>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog
-        open={dialog === "removeSymbols"}
-        onOpenChange={(open) => setDialog(open ? "removeSymbols" : null)}
-        onOpenChangeComplete={(open) => {
-          if (!open) setSymbolsToRemove([])
-        }}
-      >
-        <DialogContent>
-          <DialogTitle>Remove Reel Symbols</DialogTitle>
-          <DialogDescription>
-            All symbols of the checked types will be removed from reel {activeReelNumber}.
-          </DialogDescription>
-          <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2">
-            {options.symbols.map((sym) => (
-              <Checkbox
-                key={sym}
-                label={`${sym} (${activeReelSymbols.filter((item) => item.symbol === sym).length})`}
-                checked={symbolsToRemove.includes(sym)}
-                onCheckedChange={(checked) =>
-                  setSymbolsToRemove((current) =>
-                    checked ? [...current, sym] : current.filter((s) => s !== sym),
-                  )
-                }
-              />
-            ))}
-          </div>
-          <div className="mt-4 pt-4 flex border-t border-ui-700">
-            <Button
-              variant="destructive"
-              disabled={symbolsToRemove.length === 0}
-              onClick={confirmRemoveSymbols}
-            >
-              Remove Symbols
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
+      <SymbolCountsDialog mode="add" />
+      <SymbolCountsDialog mode="remove" />
+      <ShuffleDialog />
+    </div>
   )
 }
 

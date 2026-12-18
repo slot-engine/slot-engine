@@ -10,7 +10,7 @@ interface NumberInputProps extends Primitive.Root.Props {
 
 const stepperStyles = "text-ui-500 hover:bg-ui-700 hover:text-ui-50"
 
-export const NumberInput = (props: NumberInputProps) => {
+export const NumberInput = ({ "aria-label": ariaLabel, ...props }: NumberInputProps) => {
   const id = useId()
 
   return (
@@ -30,6 +30,7 @@ export const NumberInput = (props: NumberInputProps) => {
           )}
         />
         <Primitive.Input
+          aria-label={ariaLabel}
           placeholder={props.placeholder}
           className="w-full min-w-0 px-1 bg-transparent text-center tabular outline-none placeholder:text-ui-500"
         />
