@@ -8,7 +8,8 @@
 
 # Slot Engine
 
-TypeScript libraries for building slot games.
+TypeScript libraries for building slot games.<br>
+For people who still open their IDE and care about code architecture ;)
 
 ![NPM Downloads](https://img.shields.io/npm/dm/%40slot-engine%2Fcore)
 
