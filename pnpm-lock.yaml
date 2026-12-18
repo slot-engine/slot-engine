@@ -103,7 +103,7 @@ importers:
   examples/cluster_example:
     dependencies:
       '@slot-engine/core':
-        specifier: 0.3.3
+        specifier: 0.4.0
         version: link:../../packages/core
     devDependencies:
       '@types/node':
@@ -116,7 +116,7 @@ importers:
   examples/lines_example:
     dependencies:
       '@slot-engine/core':
-        specifier: 0.3.3
+        specifier: 0.4.0
         version: link:../../packages/core
     devDependencies:
       '@types/node':
@@ -129,10 +129,10 @@ importers:
   examples/panel:
     dependencies:
       '@slot-engine/lgs':
-        specifier: 0.0.0
+        specifier: 0.1.1
         version: link:../../packages/lgs
       '@slot-engine/panel':
-        specifier: 0.2.4
+        specifier: 0.3.0
         version: link:../../packages/panel
     devDependencies:
       tsx:
@@ -164,17 +164,17 @@ importers:
   packages/lgs:
     dependencies:
       '@hono/node-server':
-        specifier: 2.1.5
-        version: 2.1.5(hono@4.13.13)
+        specifier: 2.1.13
+        version: 2.1.13(hono@5.0.3)
       '@slot-engine/core':
-        specifier: 0.3.3
+        specifier: 0.4.0
         version: link:../core
       chalk:
         specifier: 6.0.1
         version: 6.0.1
       hono:
-        specifier: 4.13.13
-        version: 4.13.13
+        specifier: 5.0.3
+        version: 5.0.3
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -200,16 +200,16 @@ importers:
         specifier: 0.5.1
         version: 0.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hono/node-server':
-        specifier: 2.1.5
-        version: 2.1.5(hono@4.13.13)
+        specifier: 2.1.13
+        version: 2.1.13(hono@5.0.3)
       '@hono/zod-validator':
         specifier: 0.9.1
-        version: 0.9.1(hono@4.13.13)(zod@4.6.7)
+        version: 0.9.1(hono@5.0.3)(zod@4.6.7)
       '@mantine/hooks':
-        specifier: 9.7.3
-        version: 9.7.3(react@19.3.1)
+        specifier: 9.9.1
+        version: 9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@slot-engine/core':
-        specifier: 0.3.3
+        specifier: 0.4.0
         version: link:../core
       '@tanstack/react-query':
         specifier: 5.104.5
@@ -236,11 +236,11 @@ importers:
         specifier: 1.0.0-beta.4
         version: 1.0.0-beta.4(typescript@7.0.2)
       hono:
-        specifier: 4.13.13
-        version: 4.13.13
+        specifier: 5.0.3
+        version: 5.0.3
       qs:
-        specifier: 6.16.1
-        version: 6.16.1
+        specifier: 6.17.2
+        version: 6.17.2
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -270,7 +270,7 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@slot-engine/lgs':
-        specifier: 0.0.0
+        specifier: 0.1.1
         version: link:../lgs
       '@tabler/icons-react':
         specifier: 3.49.0
@@ -868,8 +868,8 @@ packages:
   '@fumari/image-size@0.1.1':
     resolution: {integrity: sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw==}
 
-  '@hono/node-server@2.1.5':
-    resolution: {integrity: sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==}
+  '@hono/node-server@2.1.13':
+    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
@@ -1058,10 +1058,11 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@mantine/hooks@9.7.3':
-    resolution: {integrity: sha512-GMHoMS1qul1dBLIHd/N9ef2Pr8UKYYHfuM+g2ej3gYqU0kH4sTiR9FNHksoTQi0PzATRoaNlUYjjMe9rbDRw5A==}
+  '@mantine/hooks@9.9.1':
+    resolution: {integrity: sha512-kugNec0Gd0Q5o0sRAQjPRHX+ItbYf42KkjaWS4b8WzQB9BCznpWaZvBjenOF6eTgwjnId0rjiI8GmSVE04yMMw==}
     peerDependencies:
       react: ^19.2.0
+      react-dom: ^19.2.0
 
   '@manypkg/find-root@3.1.0':
     resolution: {integrity: sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA==}
@@ -3353,9 +3354,9 @@ packages:
   hastscript@9.0.1:
     resolution: {integrity: sha512-g7df9rMFX/SPi34tyGCyUBREQoKkapwdY/T04Qn9TDWfHhAYt4/I0gMVirzK5wEzeUqIjEB+LXC/ypb7Aqno5w==}
 
-  hono@4.13.13:
-    resolution: {integrity: sha512-CQ46U0ZkAGmbT/4UxdzzGJpacP2IeKgY4a5/tOI9AABbpOMfK739wfDXmv1usCk+3RkKj1hQy4/fjhiwa2xlrA==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+    engines: {node: '>=22.12.0'}
 
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
@@ -3914,8 +3915,8 @@ packages:
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
 
-  qs@6.16.1:
-    resolution: {integrity: sha512-5Px6J7rfHBAGUhNQ3es4YzcOdBBw0SDcVtThJml4RdnKw4tKs2epA0kPZ+K8X+WiHktT93RHVcQ/3ym5aTCgtg==}
+  qs@6.17.2:
+    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
 
   quansync@1.0.0:
@@ -5110,13 +5111,13 @@ snapshots:
 
   '@fumari/image-size@0.1.1': {}
 
-  '@hono/node-server@2.1.5(hono@4.13.13)':
+  '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
-      hono: 4.13.13
+      hono: 5.0.3
 
-  '@hono/zod-validator@0.9.1(hono@4.13.13)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.3)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.13
+      hono: 5.0.3
       zod: 4.6.7
 
   '@img/colour@1.1.0':
@@ -5245,9 +5246,10 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@mantine/hooks@9.7.3(react@19.3.1)':
+  '@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@manypkg/find-root@3.1.0':
     dependencies:
@@ -7319,7 +7321,7 @@ snapshots:
       property-information: 7.2.0
       space-separated-tokens: 2.0.2
 
-  hono@4.13.13: {}
+  hono@5.0.3: {}
 
   hookable@6.1.2: {}
 
@@ -8056,7 +8058,7 @@ snapshots:
 
   property-information@7.2.0: {}
 
-  qs@6.16.1:
+  qs@6.17.2:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
