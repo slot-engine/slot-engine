@@ -1,5 +1,12 @@
 # @slot-engine/panel
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [[`d529816`](https://github.com/slot-engine/slot-engine/commit/d529816300ee2c6aa8d508312250066b37364e3d)]:
+  - @slot-engine/core@0.4.1
+
 ## 0.3.2
 
 ### Patch Changes
