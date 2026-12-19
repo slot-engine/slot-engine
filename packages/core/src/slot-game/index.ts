@@ -76,9 +76,9 @@ export class SlotGame<
   /**
    * Runs the analysis based on the configured settings.
    */
-  private runAnalysis(opts: AnalysisOpts) {
+  private async runAnalysis(opts: AnalysisOpts) {
     this.analyzer = new Analysis(this)
-    this.analyzer.runAnalysis(opts)
+    await this.analyzer.runAnalysis(opts)
   }
 
   /**
@@ -121,7 +121,7 @@ export class SlotGame<
     }
 
     if (opts.doAnalysis) {
-      this.runAnalysis(opts.analysisOpts || { gameModes: [] })
+      await this.runAnalysis(opts.analysisOpts || { gameModes: [] })
     }
 
     if (opts.doOptimization) {
@@ -129,7 +129,7 @@ export class SlotGame<
 
       // Run analysis again because LUTs have changed
       if (opts.doAnalysis) {
-        this.runAnalysis(opts.analysisOpts || { gameModes: [] })
+        await this.runAnalysis(opts.analysisOpts || { gameModes: [] })
       }
     }
 

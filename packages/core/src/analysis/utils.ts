@@ -72,7 +72,7 @@ export function getPayoutWeights(
 
 export function getNonZeroHitrate(payoutWeights: PayoutWeights) {
   const totalWeight = getTotalWeight(payoutWeights)
-  if (Math.min(...Object.keys(payoutWeights).map(Number)) == 0) {
+  if (getMinWin(payoutWeights) == 0) {
     return round(totalWeight / (totalWeight - (payoutWeights[0] ?? 0) / totalWeight), 4)
   } else {
     return 1
@@ -85,7 +85,7 @@ export function getNullHitrate(payoutWeights: PayoutWeights) {
 
 export function getMaxwinHitrate(payoutWeights: PayoutWeights) {
   const totalWeight = getTotalWeight(payoutWeights)
-  const maxWin = Math.max(...Object.keys(payoutWeights).map(Number))
+  const maxWin = getMaxWin(payoutWeights)
   const hitRate = (payoutWeights[maxWin] || 0) / totalWeight
   return round(1 / hitRate, 4)
 }
@@ -95,13 +95,11 @@ export function getUniquePayouts(payoutWeights: PayoutWeights) {
 }
 
 export function getMinWin(payoutWeights: PayoutWeights) {
-  const payouts = Object.keys(payoutWeights).map(Number)
-  return Math.min(...payouts)
+  return Object.keys(payoutWeights).reduce((min, p) => Math.min(min, Number(p)), Infinity)
 }
 
 export function getMaxWin(payoutWeights: PayoutWeights) {
-  const payouts = Object.keys(payoutWeights).map(Number)
-  return Math.max(...payouts)
+  return Object.keys(payoutWeights).reduce((max, p) => Math.max(max, Number(p)), -Infinity)
 }
 
 export function getAvgWin(payoutWeights: PayoutWeights) {
