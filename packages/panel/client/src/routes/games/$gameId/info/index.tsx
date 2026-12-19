@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { GameInformation } from "@/components/GameInformation"
-import { StatisticsSummary } from "@/components/GameStatsSummary"
-import { StatisticsPayouts } from "@/components/GameStatsPayouts"
+import { GameStatistics } from "@/components/GameStatistics"
 import { PageContent } from "@/components/Page"
 
 export const Route = createFileRoute("/games/$gameId/info/")({
@@ -14,10 +13,7 @@ function RouteComponent() {
       <GameInformation />
 
       <div className="mt-10">
-        <StatisticsSummary />
-      </div>
-      <div className="mt-10">
-        <StatisticsPayouts />
+        <GameStatistics />
       </div>
     </PageContent>
   )
