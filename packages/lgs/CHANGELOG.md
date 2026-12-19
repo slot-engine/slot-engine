@@ -1,5 +1,12 @@
 # @slot-engine/lgs
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`d529816`](https://github.com/slot-engine/slot-engine/commit/d529816300ee2c6aa8d508312250066b37364e3d)]:
+  - @slot-engine/core@0.4.1
+
 ## 0.1.3
 
 ### Patch Changes

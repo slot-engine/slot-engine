@@ -1,5 +1,11 @@
 # @slot-engine/core
 
+## 0.4.1
+
+### Patch Changes
+
+- Fix "Maximum call stack size exceeded" crash for game modes with many unique payouts - Thanks @nordowl
+
 ## 0.4.0
 
 ### Minor Changes
